@@ -98,6 +98,24 @@ The next phase will solve this using a shared queue mechanism.
 - Observability
 - AI-powered background jobs
 
+### Retry & Failure Handling — Design
+
+Planned reliability features:
+
+- Retry failed jobs when failures are transient.
+- Limit retries to 3 additional attempts.
+- Use exponential backoff with jitter to avoid synchronized retry requests.
+- Track retry attempts and `nextRetryAt` in MongoDB.
+- Introduce a retry scheduler to enqueue jobs when they become eligible.
+- Use atomic claiming and leases to prevent duplicate scheduling and recover abandoned work.
+- Move jobs that exhaust their retries to a Dead Letter Queue (DLQ) for investigation.
+
+**Planned job lifecycle:**
+
+`PENDING → RUNNING → RETRY_WAIT → QUEUED → RUNNING → COMPLETED / DEAD`
+
+*Status: Design planned; implementation pending.*
+
 ## 📌 Project Philosophy
 
 Think → Learn → Build → Question → Explain → Note → Commit
